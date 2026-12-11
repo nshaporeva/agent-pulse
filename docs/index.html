@@ -37,6 +37,8 @@
   .tile span { color: var(--text-2); font-size: 13px; }
   .card { padding: 18px 18px 14px; margin-bottom: 16px; }
   .plot { position: relative; height: 300px; }
+  .plot.snap-3 { height: 168px; }
+  .plot.snap-4 { height: 210px; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin: 2px 0 10px; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
   details { margin-top: 10px; font-size: 13px; }
@@ -56,6 +58,7 @@
   <p class="sub">How developers on X talk about AI coding agents. A daily sample collected with the Grok API <code>x_search</code> tool.</p>
   <div class="banner" id="mock">SAMPLE DATA: these numbers are synthetic (generated with <code>--mock</code>), not real posts.</div>
   <div class="tiles" id="tiles"></div>
+  <p class="note" id="snapshotNote" hidden></p>
 
   <section class="card">
     <h2>Cursor became Grok Build on 30 Nov 2026. Which name do people use?</h2>
@@ -95,11 +98,21 @@
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtDay = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
+const fmtSnapshot = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
 const legend = (el, items) => document.getElementById(el).innerHTML =
   items.map(([label, color]) => `<span><i style="background:${color}"></i>${esc(label)}</span>`).join("");
 const table = (el, head, rows) => document.getElementById(el).innerHTML =
   `<table><thead><tr>${head.map((h, i) => `<th class="${i ? "num" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
   rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? "num" : ""}">${esc(c ?? "–")}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
+
+function categoryBars(canvas, items) {
+  new Chart(document.getElementById(canvas), {type: "bar",
+    data: {labels: items.map(it => it.label), datasets: [{label: "Share", data: items.map(it => it.value),
+      backgroundColor: items.map(it => it.color), borderRadius: 3, barPercentage: 0.72, categoryPercentage: 0.85}]},
+    options: baseOptions({indexAxis: "y", scales: {
+      x: {beginAtZero: true, max: 100, grid: {color: css("--grid")}, border: {display: false}, ticks: {color: css("--text-2"), callback: v => v + "%"}},
+      y: {grid: {display: false}, border: {color: css("--axis")}, ticks: {color: css("--text")}}}})});
+}
 
 function baseOptions(extra = {}) {
   const text2 = css("--text-2"), grid = css("--grid");
@@ -120,12 +133,19 @@ fetch("data/summary.json").then(r => r.json()).then(d => {
   if (d.mock) document.getElementById("mock").style.display = "block";
   const brandColors = ["--s1", "--s2", "--s3", "--s4"].map(css);
   const labels = d.days.map(fmtDay), last = d.days.length - 1, W = d.window_days;
+  const few = d.days.length > 0 && d.days.length < 3;
   const name = Object.fromEntries(d.brands.map(b => [b.id, b.name]));
+  if (few) {
+    const note = document.getElementById("snapshotNote");
+    note.hidden = false;
+    note.textContent = `First snapshot: ${fmtSnapshot(d.days[0])}. More days are being collected.`;
+  }
 
   // tiles
   const newName = last >= 0 && d.naming.grok_build[last] != null ? d.naming.grok_build[last] + d.naming.both[last] : null;
+  const namingN = last >= 0 ? d.naming_n[last] : null;
   const tiles = [
-    [newName == null ? "–" : Math.round(newName) + "%", `of posts use the name "Grok Build" (last ${W} days)`],
+    [newName == null ? "–" : Math.round(newName) + "%", `of posts about the product mention "Grok Build" (n=${namingN ?? "–"})`],
     [d.posts_total.toLocaleString("en"), "posts sampled"],
     [d.days.length, "days collected"],
     [Object.values(d.authors_seen_total).reduce((a, b) => a + b, 0).toLocaleString("en"), "author–product pairs observed"],
@@ -134,26 +154,39 @@ fetch("data/summary.json").then(r => r.json()).then(d => {
 
   // 1. naming
   const nm = [["cursor", 'Only "Cursor"', css("--s1")], ["both", "Both names", css("--neutral")], ["grok_build", 'Only "Grok Build"', css("--s2")]];
-  document.getElementById("namingNote").textContent =
-    `Share of sampled posts about the product, by the name the author uses. ${W}-day rolling window, so each bar pools up to ${W} days of posts.`;
+  const basedOn = namingN == null ? "" : ` Based on ${namingN} post${namingN === 1 ? "" : "s"}.`;
+  document.getElementById("namingNote").textContent = (few
+    ? "Share of sampled posts about the product, by the name the author uses."
+    : `Share of sampled posts about the product, by the name the author uses. ${W}-day rolling window, so each bar pools up to ${W} days of posts.`) + basedOn;
   legend("namingLegend", nm.map(([, l, c]) => [l, c]));
-  new Chart(document.getElementById("naming"), {type: "bar",
-    data: {labels, datasets: nm.map(([k, l, c]) => ({label: l, data: d.naming[k], backgroundColor: c,
-      borderColor: css("--surface"), borderWidth: {top: 2}, borderRadius: 2, barPercentage: 0.9, categoryPercentage: 0.9}))},
-    options: baseOptions({scales: {
-      x: {stacked: true, grid: {display: false}, border: {color: css("--axis")}, ticks: {color: css("--text-2"), maxRotation: 0, autoSkipPadding: 14}},
-      y: {stacked: true, max: 100, grid: {color: css("--grid")}, border: {display: false}, ticks: {color: css("--text-2"), callback: v => v + "%"}}}})});
+  if (few) {
+    document.getElementById("naming").parentElement.classList.add("snap-3");
+    categoryBars("naming", nm.map(([k, l, c]) => ({label: l, value: d.naming[k][last], color: c})));
+  } else {
+    new Chart(document.getElementById("naming"), {type: "bar",
+      data: {labels, datasets: nm.map(([k, l, c]) => ({label: l, data: d.naming[k], backgroundColor: c,
+        borderColor: css("--surface"), borderWidth: {top: 2}, borderRadius: 2, barPercentage: 0.9, categoryPercentage: 0.9}))},
+      options: baseOptions({scales: {
+        x: {stacked: true, grid: {display: false}, border: {color: css("--axis")}, ticks: {color: css("--text-2"), maxRotation: 0, autoSkipPadding: 14}},
+        y: {stacked: true, max: 100, grid: {color: css("--grid")}, border: {display: false}, ticks: {color: css("--text-2"), callback: v => v + "%"}}}})});
+  }
   table("namingTable", ["Day", ...nm.map(x => x[1] + " %"), "Posts in window"],
     d.days.map((day, i) => [day, ...nm.map(([k]) => d.naming[k][i]), d.naming_n[i]]));
 
   // 2. share of voice
-  document.getElementById("sovNote").textContent =
-    `Among posts found by brand-neutral searches ("AI coding agents", "comparing coding tools"), the share that mention each product. ${W}-day rolling window. A post can mention several products.`;
+  document.getElementById("sovNote").textContent = few
+    ? `Among posts found by brand-neutral searches ("AI coding agents", "comparing coding tools"), the share that mention each product. A post can mention several products.`
+    : `Among posts found by brand-neutral searches ("AI coding agents", "comparing coding tools"), the share that mention each product. ${W}-day rolling window. A post can mention several products.`;
   legend("sovLegend", d.brands.map((b, i) => [b.name, brandColors[i]]));
-  new Chart(document.getElementById("sov"), {type: "line",
-    data: {labels, datasets: d.brands.map((b, i) => ({label: b.name, data: d.share_of_voice[b.id], borderColor: brandColors[i],
-      backgroundColor: brandColors[i], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25, spanGaps: true}))},
-    options: baseOptions()});
+  if (few) {
+    document.getElementById("sov").parentElement.classList.add("snap-4");
+    categoryBars("sov", d.brands.map((b, i) => ({label: b.name, value: d.share_of_voice[b.id][last], color: brandColors[i]})));
+  } else {
+    new Chart(document.getElementById("sov"), {type: "line",
+      data: {labels, datasets: d.brands.map((b, i) => ({label: b.name, data: d.share_of_voice[b.id], borderColor: brandColors[i],
+        backgroundColor: brandColors[i], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25, spanGaps: true}))},
+      options: baseOptions()});
+  }
   table("sovTable", ["Day", ...d.brands.map(b => b.name + " %"), "Mentions in window"],
     d.days.map((day, i) => [day, ...d.brands.map(b => d.share_of_voice[b.id][i]), d.share_of_voice_n[i]]));
 
