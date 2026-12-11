@@ -19,9 +19,7 @@ In the first snapshot, posts about the product still mostly used the name "Curso
 - **Grok** classifies each post: which product it is about, which name the author uses, sentiment and topic.
 - **Grok Build** was used to develop this project: retries and error handling, tests, the dashboard's snapshot view. See the commit history.
 
-The first question it tracks: **Cursor was renamed Grok Build on 30 November 2026. How fast does the new name catch on?**
-
-Live dashboard: `https://<your-user>.github.io/agent-pulse/`
+Live dashboard: https://nshaporeva.github.io/agent-pulse/
 
 ## What it measures
 
@@ -30,7 +28,7 @@ Live dashboard: `https://<your-user>.github.io/agent-pulse/`
 | Name adoption | Among sampled posts about the product, the share that say "Cursor", "Grok Build", or both |
 | Share of voice | Among posts found by **brand-neutral** searches, the share that mention each product |
 | Sentiment and topics | Grok classifies each sampled post (positive / neutral / negative, one topic) |
-| New voices | Authors seen for the first time talking about a product |
+| New voices (not on the dashboard yet) | Authors seen for the first time talking about a product |
 
 All series use a 7-day rolling window.
 
@@ -92,6 +90,7 @@ python src/aggregate.py
 `x_search` is billed per post fetched ($5 per 1,000) plus model tokens. One day is 6 requests
 (2 neutral queries + 4 products). The script prints the fetched count and an estimate after every day, so run a
 single day before a backfill. Lower `max_turns` or `posts_per_request` in `config.yaml` to spend less.
+A real day with the default config cost about $3 (x_search items plus model tokens).
 
 ### Deploy
 
