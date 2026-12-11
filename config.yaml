@@ -8,7 +8,7 @@ brands:
   - id: grok_build
     name: Grok Build
     aliases: ["Cursor", "Cursor IDE", "Cursor AI", "@cursor_ai"]   # Cursor was renamed Grok Build on 2026-11-30
-    official_handles: ["grok", "cursor_ai", "xai"]
+    official_handles: ["grok", "build", "SpaceXSI"]
     track_naming: true    # record which name each post uses
     old_name: cursor
     new_name: grok_build
@@ -22,8 +22,8 @@ brands:
     official_handles: ["OpenAI", "OpenAIDevs"]
   - id: gemini_cli
     name: Gemini CLI
-    aliases: ["Google Antigravity", "Jules"]
-    official_handles: ["GoogleAI", "googledevs"]
+    aliases: []
+    official_handles: ["googleaidevs", "GeminiApp", "googledevs"]
 
 # Brand-neutral queries. Share of voice is computed ONLY from these samples,
 # because a brand-named query would trivially return that brand.
