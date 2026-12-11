@@ -1,0 +1,34 @@
+# agent-pulse configuration
+# Each brand is one product. "aliases" are other names people use for it.
+model: grok-4.7          # any Grok model with x_search access; override with XAI_MODEL
+max_turns: 2             # search rounds per request (cost control)
+posts_per_request: 25    # upper bound of posts the model returns per request
+
+brands:
+  - id: grok_build
+    name: Grok Build
+    aliases: ["Cursor", "Cursor IDE", "Cursor AI", "@cursor_ai"]   # Cursor was renamed Grok Build on 2026-11-30
+    official_handles: ["grok", "cursor_ai", "xai"]
+    track_naming: true    # record which name each post uses
+    old_name: cursor
+    new_name: grok_build
+  - id: claude_code
+    name: Claude Code
+    aliases: []
+    official_handles: ["claudeai", "AnthropicAI"]
+  - id: codex
+    name: Codex
+    aliases: ["OpenAI Codex", "Codex CLI"]
+    official_handles: ["OpenAI", "OpenAIDevs"]
+  - id: gemini_cli
+    name: Gemini CLI
+    aliases: ["Google Antigravity", "Jules"]
+    official_handles: ["GoogleAI", "googledevs"]
+
+# Brand-neutral queries. Share of voice is computed ONLY from these samples,
+# because a brand-named query would trivially return that brand.
+category_queries:
+  - "AI coding agents and AI coding assistants: what developers use and recommend"
+  - "switching between AI coding tools, comparing coding agents"
+
+topics: [praise, complaint, bug, pricing, feature_request, comparison, rebrand, question, news, other]
