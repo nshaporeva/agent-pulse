@@ -6,6 +6,10 @@ Usage:
   python src/collect.py --date 2026-12-01
   python src/collect.py --from 2026-11-16 --to 2026-12-10 --step 2
   python src/collect.py --mock --from 2026-11-16 --to 2026-12-10   # synthetic data, no API calls
+
+Each API request is retried up to 3 times on network errors, HTTP 429, and 5xx.
+A request that still fails is skipped and recorded in the day file under "errors".
+A non-mock day that keeps no posts is not written, and the process exits non-zero.
 """
 import argparse
 import datetime as dt
@@ -14,13 +18,20 @@ import os
 import random
 import re
 import sys
+import time
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "data" / "posts"
+DEBUG_DIR = ROOT / "data" / "debug"
+MAX_RETRIES = 3  # extra attempts after the first; delays are 1s, 2s, 4s
 STATUS_RE = re.compile(r"https?://(?:www\.)?(?:x|twitter)\.com/([A-Za-z0-9_]{1,15})/status/(\d{10,20})")
+# Token-shaped strings that must never land in a day file or a log line.
+_SECRET_RE = re.compile(
+    r"(?i)\bbearer\s+\S+|\b(?:sk|xai)-[A-Za-z0-9_\-]{8,}"
+)
 TWITTER_EPOCH_MS = 1288834974657
 SENTIMENTS = ("positive", "neutral", "negative")
 POST_PRICE = 5 / 1000      # USD per post fetched by x_search
@@ -72,7 +83,12 @@ def call_grok(cfg: dict, prompt: str, day: str, excluded: list[str]) -> tuple[st
     """One Responses API request with the server-side x_search tool. Returns (text, raw dict)."""
     from openai import OpenAI
 
-    client = OpenAI(api_key=os.environ["XAI_API_KEY"], base_url="https://api.x.ai/v1")
+    client = OpenAI(
+        api_key=os.environ["XAI_API_KEY"],
+        base_url="https://api.x.ai/v1",
+        max_retries=0,  # fetch_with_retries owns backoff
+        timeout=300,
+    )
     next_day = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
     tool = {"type": "x_search", "from_date": day, "to_date": next_day}  # to_date is exclusive
     if excluded:
@@ -86,20 +102,98 @@ def call_grok(cfg: dict, prompt: str, day: str, excluded: list[str]) -> tuple[st
     return resp.output_text or "", resp.model_dump(mode="json")
 
 
-def parse_posts(text: str, raw: dict, cfg: dict, day: str, sample: str) -> tuple[list[dict], dict]:
-    """Validate the model's JSON. Anything we cannot verify is dropped and counted."""
-    stats = {"returned": 0, "bad_url": 0, "wrong_day": 0, "kept": 0}
+def status_code(exc: BaseException):
+    """HTTP status from an OpenAI/httpx-style error, or None."""
+    status = getattr(exc, "status_code", None)
+    if isinstance(status, int):
+        return status
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    return status if isinstance(status, int) else None
+
+
+# OpenAI wraps httpx network failures in these exception types.
+_NETWORK_ERRORS = {
+    "APIConnectionError", "APITimeoutError", "ConnectError", "ConnectTimeout",
+    "ReadTimeout", "WriteTimeout", "PoolTimeout", "NetworkError",
+    "RemoteProtocolError", "TimeoutException",
+}
+
+
+def retryable(exc: BaseException) -> bool:
+    """Network errors, 429, and 5xx are worth another attempt. Other 4xx are not."""
+    status = status_code(exc)
+    if status == 429 or (status is not None and 500 <= status <= 599):
+        return True
+    if isinstance(exc, (TimeoutError, ConnectionError)):
+        return True
+    names = {cls.__name__ for cls in type(exc).__mro__}
+    return bool(names & _NETWORK_ERRORS)
+
+
+def redact(text: str) -> str:
+    """One-line error text with API keys and bearer tokens removed."""
+    key = os.environ.get("XAI_API_KEY") or ""
+    if key:
+        text = text.replace(key, "[redacted]")
+    text = _SECRET_RE.sub("[redacted]", text)
+    text = " ".join(text.split())
+    if len(text) > 500:
+        text = text[:500] + "..."
+    return text
+
+
+def fetch_with_retries(cfg: dict, prompt: str, day: str, excluded: list, sleeper=None) -> tuple[str, dict]:
+    """Call the API. On a retryable failure, wait 1s, 2s, then 4s, up to 3 retries."""
+    sleep = time.sleep if sleeper is None else sleeper
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            return call_grok(cfg, prompt, day, excluded)
+        except Exception as exc:
+            if attempt >= MAX_RETRIES or not retryable(exc):
+                raise
+            delay = 2 ** attempt
+            print(
+                f"  {day} {type(exc).__name__}, retry {attempt + 1}/{MAX_RETRIES} in {delay}s",
+                file=sys.stderr,
+            )
+            sleep(delay)
+    raise RuntimeError("unreachable")  # the loop either returns or raises
+
+
+def json_array(text: str):
+    """The JSON array in a model answer, or None when the answer is not one."""
     start, end = text.find("["), text.rfind("]")
     if start < 0 or end <= start:
-        return [], stats
+        return None
     try:
         items = json.loads(text[start : end + 1])
     except json.JSONDecodeError:
-        return [], stats
+        return None
+    return items if isinstance(items, list) else None
+
+
+def save_debug(day: str, text: str, n: int) -> Path:
+    DEBUG_DIR.mkdir(parents=True, exist_ok=True)
+    path = DEBUG_DIR / f"{day}-{n}.txt"
+    path.write_text(text)
+    return path
+
+
+def parse_posts(text: str, raw: dict, cfg: dict, day: str, sample: str):
+    """Validate the model's JSON. Anything we cannot verify is dropped and counted.
+
+    Returns (None, stats) when the answer is not a JSON array, so the caller can
+    save the raw text. Otherwise returns (posts, stats).
+    """
+    stats = {"returned": 0, "bad_url": 0, "wrong_day": 0, "kept": 0}
+    items = json_array(text)
+    if items is None:
+        return None, stats
     known = {b["id"] for b in cfg["brands"]}
     raw_dump = json.dumps(raw, ensure_ascii=False)
     posts = []
-    for it in items if isinstance(items, list) else []:
+    for it in items:
         if not isinstance(it, dict):
             continue
         stats["returned"] += 1
@@ -172,7 +266,27 @@ def mock_request(cfg: dict, day: str, sample: str, brand_id: str | None, rng: ra
     return posts
 
 
-def collect_day(cfg: dict, day: str, mock: bool) -> dict:
+def zero_post_reason(result: dict) -> str:
+    """Why a real run kept nothing, for the message printed instead of writing a file."""
+    q = result["quality"]
+    errs = result.get("errors") or []
+    parts = []
+    if errs:
+        kinds = ", ".join(dict.fromkeys(e["error_type"] for e in errs))
+        parts.append(f"{len(errs)} request(s) failed ({kinds})")
+    invalid = q.get("invalid_json") or 0
+    if invalid:
+        parts.append(f"{invalid} response(s) were not valid JSON; raw text is in data/debug/")
+    if q.get("returned"):
+        parts.append(
+            f"{q['returned']} post(s) returned, dropped bad_url={q['bad_url']} wrong_day={q['wrong_day']}"
+        )
+    if not parts:
+        parts.append("the model returned no posts")
+    return "; ".join(parts)
+
+
+def collect_day(cfg: dict, day: str, mock: bool, sleeper=None) -> dict:
     requests = [("category", None, q) for q in cfg["category_queries"]]
     for b in cfg["brands"]:
         names = ", ".join([b["name"], *b.get("aliases", [])])
@@ -181,18 +295,44 @@ def collect_day(cfg: dict, day: str, mock: bool) -> dict:
 
     merged: dict[str, dict] = {}
     usage = {"requests": 0, "x_search_calls": 0, "x_posts_fetched": 0, "x_users_fetched": 0}
-    quality = {"returned": 0, "bad_url": 0, "wrong_day": 0, "kept": 0}
+    quality = {"returned": 0, "bad_url": 0, "wrong_day": 0, "kept": 0, "invalid_json": 0}
+    errors = []
+    debug_n = 0
     rng = random.Random(day)
     for sample, brand_id, subject in requests:
+        posts = []
         if mock:
             posts = mock_request(cfg, day, sample, brand_id, rng)
         else:
-            text, raw = call_grok(cfg, build_prompt(cfg, day, subject), day, official)
-            posts, stats = parse_posts(text, raw, cfg, day, sample)
-            for k, v in stats.items():
-                quality[k] += v
-            for k, v in tool_usage(raw).items():
-                usage[k] += v
+            try:
+                text, raw = fetch_with_retries(
+                    cfg, build_prompt(cfg, day, subject), day, official, sleeper=sleeper)
+            except Exception as exc:
+                errors.append({
+                    "query": subject,
+                    "error_type": type(exc).__name__,
+                    "message": redact(str(exc)),
+                })
+                print(
+                    f"  {day} skip {subject!r}: {type(exc).__name__}: {redact(str(exc))}",
+                    file=sys.stderr,
+                )
+            else:
+                for k, v in tool_usage(raw).items():
+                    usage[k] += v
+                parsed, stats = parse_posts(text, raw, cfg, day, sample)
+                if parsed is None:
+                    debug_n += 1
+                    path = save_debug(day, text, debug_n)
+                    quality["invalid_json"] += 1
+                    print(
+                        f"  {day} response is not valid JSON, saved data/debug/{path.name}",
+                        file=sys.stderr,
+                    )
+                else:
+                    posts = parsed
+                    for k, v in stats.items():
+                        quality[k] += v
         usage["requests"] += 1
         for p in posts:
             if p["id"] in merged:   # same post found by two requests: keep one record
@@ -206,7 +346,7 @@ def collect_day(cfg: dict, day: str, mock: bool) -> dict:
     usage["est_tool_cost_usd"] = round(
         usage["x_posts_fetched"] * POST_PRICE + usage["x_users_fetched"] * PROFILE_PRICE, 3)
     return {"day": day, "mock": mock, "collected_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "usage": usage, "quality": quality,
+            "usage": usage, "quality": quality, "errors": errors,
             "posts": sorted(merged.values(), key=lambda p: p["id"])}
 
 
@@ -235,19 +375,32 @@ def main() -> int:
     cfg = load_config()
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
     total = 0.0
+    failed = False
     for d in days:
         out = POSTS_DIR / f"{d.isoformat()}.json"
         if out.exists() and not args.force:
             print(f"{d}  skip (exists)")
             continue
         result = collect_day(cfg, d.isoformat(), args.mock)
-        out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
         u, q = result["usage"], result["quality"]
         total += u["est_tool_cost_usd"]
+        if not args.mock and not result["posts"]:
+            print(
+                f"{d}  kept 0 posts; not writing {out.name}. {zero_post_reason(result)}",
+                file=sys.stderr,
+            )
+            failed = True
+            continue
+        out.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
+        note = ""
+        if result["errors"]:
+            note += f"  errors={len(result['errors'])}"
+        if q.get("invalid_json"):
+            note += f"  invalid_json={q['invalid_json']}"
         print(f"{d}  posts kept={len(result['posts'])}  dropped: bad_url={q['bad_url']} wrong_day={q['wrong_day']}"
-              f"  fetched={u['x_posts_fetched']}  ~${u['est_tool_cost_usd']}")
+              f"{note}  fetched={u['x_posts_fetched']}  ~${u['est_tool_cost_usd']}")
     print(f"Estimated x_search cost for this run: ~${total:.2f} (plus model tokens)")
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
