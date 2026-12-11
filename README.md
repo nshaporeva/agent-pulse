@@ -3,6 +3,22 @@
 How do developers on X talk about AI coding agents? `agent-pulse` takes a daily sample of posts with the
 **Grok API `x_search` tool**, lets Grok classify each post, and publishes a small static dashboard.
 
+## Why this exists
+
+On November 30, 2026, Cursor became Grok Build. Renames are hard: people keep using the name they know, and a new name takes time to settle in. I wanted to watch that process as it happens — how quickly developers on X start saying "Grok Build", and how the conversation about AI coding agents looks around it.
+
+## Status
+
+First real snapshot: December 10, 2026 (76 posts). More days are being collected, so the charts will turn into trends over time. Early numbers are small samples and should be read as a first look, not a conclusion.
+
+In the first snapshot, posts about the product still mostly used the name "Cursor". That is expected so soon after a rename, and it is exactly what this project is here to follow.
+
+## How Grok is used
+
+- **Grok API with the x_search tool** finds posts on X for each day and query.
+- **Grok** classifies each post: which product it is about, which name the author uses, sentiment and topic.
+- **Grok Build** was used to develop this project: retries and error handling, tests, the dashboard's snapshot view. See the commit history.
+
 The first question it tracks: **Cursor was renamed Grok Build on 30 November 2026. How fast does the new name catch on?**
 
 Live dashboard: `https://<your-user>.github.io/agent-pulse/`
@@ -42,6 +58,7 @@ This is a **sample, not a census**. Read the numbers as proportions inside the s
   Brand-named searches feed sentiment, topics and naming, not share of voice.
 - **Naming is partly query-dependent.** Brand searches name both "Cursor" and "Grok Build", but X's ranking decides
   what comes back. Treat the trend as the signal, not the exact level.
+- The product query in the first snapshot listed one "Grok Build" name and several "Cursor" aliases, which may favor posts with the old name. Later collections will use balanced queries.
 - **Results vary between runs.** `x_search` is a model using a search tool, not a deterministic export.
 - **Checks against invented posts.** A post is kept only if its URL is a valid `x.com/<user>/status/<id>` link and
   the timestamp encoded in the id (X ids are snowflakes) falls on the requested day. Dropped items are counted in
