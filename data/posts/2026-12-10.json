@@ -1,0 +1,1450 @@
+{
+ "day": "2026-12-10",
+ "mock": false,
+ "collected_at": "2026-12-11T23:16:20+00:00",
+ "usage": {
+  "requests": 6,
+  "x_search_calls": 41,
+  "x_posts_fetched": 340,
+  "x_users_fetched": 0,
+  "est_tool_cost_usd": 1.7
+ },
+ "quality": {
+  "returned": 90,
+  "bad_url": 0,
+  "wrong_day": 0,
+  "kept": 90,
+  "invalid_json": 0
+ },
+ "errors": [],
+ "posts": [
+  {
+   "id": "2130835156265005282",
+   "url": "https://x.com/terminalose/status/2130835156265005282",
+   "author": "terminalose",
+   "created_at": "2026-12-10T01:21:04+00:00",
+   "lang": "fr",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "both",
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Claims they dumbed down Cursor by turning it into Grok Build.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130845706865033343",
+   "url": "https://x.com/manaetrx/status/2130845706865033343",
+   "author": "manaetrx",
+   "created_at": "2026-12-10T02:03:00+00:00",
+   "lang": "th",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "news",
+   "summary": "Recommends saving free tutorial video by Claude Code creator.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130846929588498867",
+   "url": "https://x.com/jacksunny18/status/2130846929588498867",
+   "author": "jacksunny18",
+   "created_at": "2026-12-10T02:07:51+00:00",
+   "lang": "en",
+   "brands": [
+    "codex",
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Codex is more literal on tight diffs; Claude Code wins outside the patch",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130853746548560310",
+   "url": "https://x.com/currenari/status/2130853746548560310",
+   "author": "currenari",
+   "created_at": "2026-12-10T02:34:57+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Codex flips from working fine to doing everything wrong",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130864328446472404",
+   "url": "https://x.com/XuShifu100/status/2130864328446472404",
+   "author": "xushifu100",
+   "created_at": "2026-12-10T03:17:00+00:00",
+   "lang": "zh",
+   "brands": [
+    "gemini_cli"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "news",
+   "summary": "Describes Google's open-source Gemini CLI terminal agent for Code Assist.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130871375720026288",
+   "url": "https://x.com/DavidAlexlvw/status/2130871375720026288",
+   "author": "davidalexlvw",
+   "created_at": "2026-12-10T03:45:00+00:00",
+   "lang": "zh",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Switching Cursor, Claude Code, and Codex forces relearning project rules.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130872674654257399",
+   "url": "https://x.com/xianghu73574129/status/2130872674654257399",
+   "author": "xianghu73574129",
+   "created_at": "2026-12-10T03:50:09+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "gemini_cli",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Choosing the right AI coding tool matters more than writing code.",
+   "samples": [
+    "brand",
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130882699829112903",
+   "url": "https://x.com/ItsKamranK/status/2130882699829112903",
+   "author": "itskamrank",
+   "created_at": "2026-12-10T04:30:00+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex",
+    "gemini_cli"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "question",
+   "summary": "Asks which of Claude Code, Cursor, Codex, or Gemini is winning.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130901676601090319",
+   "url": "https://x.com/GMIDave/status/2130901676601090319",
+   "author": "gmidave",
+   "created_at": "2026-12-10T05:45:24+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "news",
+   "summary": "Urges watching free prompting video from Claude Code creator.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130903636092084308",
+   "url": "https://x.com/rahuldhoot11/status/2130903636092084308",
+   "author": "rahuldhoot11",
+   "created_at": "2026-12-10T05:53:11+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "gemini_cli",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Knowing which AI tool to use is the real coding skill.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130918642342891541",
+   "url": "https://x.com/addictivebrain/status/2130918642342891541",
+   "author": "addictivebrain",
+   "created_at": "2026-12-10T06:52:49+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "other",
+   "summary": "One shared instruction file keeps Claude Code, Codex, and Cursor aligned.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130930223080259773",
+   "url": "https://x.com/aapakari/status/2130930223080259773",
+   "author": "aapakari",
+   "created_at": "2026-12-10T07:38:50+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "positive",
+   "topic": "other",
+   "summary": "Claude Code is the daily driver beside Codex and Cursor.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130939323071582434",
+   "url": "https://x.com/Starfield_Labs/status/2130939323071582434",
+   "author": "starfield_labs",
+   "created_at": "2026-12-10T08:15:00+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "gemini_cli"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Same task in Gemini CLI and Claude Code; read the diff.",
+   "samples": [
+    "brand",
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130943831604625907",
+   "url": "https://x.com/shubhamtelavane/status/2130943831604625907",
+   "author": "shubhamtelavane",
+   "created_at": "2026-12-10T08:32:55+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Uses Codex, Claude Code, and Cursor depending on the job.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130961592846356500",
+   "url": "https://x.com/hamzagrowthie/status/2130961592846356500",
+   "author": "hamzagrowthie",
+   "created_at": "2026-12-10T09:43:29+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Prefers Claude Code; finds Codex wasteful and Cursor too rigid.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130965299037888841",
+   "url": "https://x.com/ZalidanTV/status/2130965299037888841",
+   "author": "zalidantv",
+   "created_at": "2026-12-10T09:58:13+00:00",
+   "lang": "fr",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "question",
+   "summary": "Asks help after burning through costly Claude Code subscription.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130974154107023698",
+   "url": "https://x.com/mattrandle42/status/2130974154107023698",
+   "author": "mattrandle42",
+   "created_at": "2026-12-10T10:33:24+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Says ditch the alternative; Codex is nearly as capable",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130976099396202910",
+   "url": "https://x.com/pvlvtr/status/2130976099396202910",
+   "author": "pvlvtr",
+   "created_at": "2026-12-10T10:41:08+00:00",
+   "lang": "ru",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "both",
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Launching Cursor (Grok Build) often a hassle just to view code.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130981223543849175",
+   "url": "https://x.com/sujee/status/2130981223543849175",
+   "author": "sujee",
+   "created_at": "2026-12-10T11:01:30+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Uses Claude as main coding agent and Codex for writing.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130981252421529823",
+   "url": "https://x.com/gregorojstersek/status/2130981252421529823",
+   "author": "gregorojstersek",
+   "created_at": "2026-12-10T11:01:36+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "news",
+   "summary": "OpenAI team built a product using Codex without writing code",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130981279755903187",
+   "url": "https://x.com/gregorojstersek/status/2130981279755903187",
+   "author": "gregorojstersek",
+   "created_at": "2026-12-10T11:01:43+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "other",
+   "summary": "Made app UI, logs, and metrics readable so Codex could QA",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130981529446699081",
+   "url": "https://x.com/BohuslavPolacek/status/2130981529446699081",
+   "author": "bohuslavpolacek",
+   "created_at": "2026-12-10T11:02:42+00:00",
+   "lang": "en",
+   "brands": [
+    "codex",
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "comparison",
+   "summary": "Likes Codex UI but says Astra outputs lag Opus",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130985335413002336",
+   "url": "https://x.com/Sogav01/status/2130985335413002336",
+   "author": "sogav01",
+   "created_at": "2026-12-10T11:17:50+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "bug",
+   "summary": "Codex error spike forced an hour of painful self code review",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130993034489995602",
+   "url": "https://x.com/ajaxships/status/2130993034489995602",
+   "author": "ajaxships",
+   "created_at": "2026-12-10T11:48:26+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "news",
+   "summary": "Codex CLI 0.175.0 adds cloud tasks, diffs, and hooks",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2130998950387917184",
+   "url": "https://x.com/Kunal95827975/status/2130998950387917184",
+   "author": "kunal95827975",
+   "created_at": "2026-12-10T12:11:56+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "gemini_cli",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Compared Cursor, Claude Code, and Codex on one Java task.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131003504533647850",
+   "url": "https://x.com/0xileri/status/2131003504533647850",
+   "author": "0xileri",
+   "created_at": "2026-12-10T12:30:02+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "other",
+   "summary": "Jokes that coders unaware of coding agents prove a bubble.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131004901279080955",
+   "url": "https://x.com/augustindebs/status/2131004901279080955",
+   "author": "augustindebs",
+   "created_at": "2026-12-10T12:35:35+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "positive",
+   "topic": "praise",
+   "summary": "Likes that one folder works in Claude Code, Codex, and Cursor.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131006727743230439",
+   "url": "https://x.com/carelessdept/status/2131006727743230439",
+   "author": "carelessdept",
+   "created_at": "2026-12-10T12:42:50+00:00",
+   "lang": "en",
+   "brands": [
+    "gemini_cli"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "other",
+   "summary": "Explains Gemini CLI extensions add hooks and MCP; suggests auditing them.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131008770449023308",
+   "url": "https://x.com/CosmicUndercurr/status/2131008770449023308",
+   "author": "cosmicundercurr",
+   "created_at": "2026-12-10T12:50:57+00:00",
+   "lang": "zh",
+   "brands": [
+    "grok_build",
+    "claude_code"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Claude Code inside Cursor behaves differently from Cursor's own agent.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131014821843804540",
+   "url": "https://x.com/DailyFactLab/status/2131014821843804540",
+   "author": "dailyfactlab",
+   "created_at": "2026-12-10T13:15:00+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Describes tiers from one coding tool to switching and orchestrating agents.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131015413085491360",
+   "url": "https://x.com/FirstWhitt19830/status/2131015413085491360",
+   "author": "firstwhitt19830",
+   "created_at": "2026-12-10T13:17:21+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Calls Cursor more polished than terminal-native coding agent setups.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131015779931890043",
+   "url": "https://x.com/DukeIngreen/status/2131015779931890043",
+   "author": "dukeingreen",
+   "created_at": "2026-12-10T13:18:48+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "both",
+   "sentiment": "positive",
+   "topic": "praise",
+   "summary": "Recommends using Grok bots alongside Grok Build for coding.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131023262293639282",
+   "url": "https://x.com/brianoliveri/status/2131023262293639282",
+   "author": "brianoliveri",
+   "created_at": "2026-12-10T13:48:32+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "both",
+   "sentiment": "positive",
+   "topic": "other",
+   "summary": "Just realized something can be used in Cursor (Grok Build).",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131024445804548477",
+   "url": "https://x.com/iamkarank5/status/2131024445804548477",
+   "author": "iamkarank5",
+   "created_at": "2026-12-10T13:53:15+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "other",
+   "summary": "Shares overwhelmed crying reaction to Claude Code.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131025004620030188",
+   "url": "https://x.com/pradyum1916/status/2131025004620030188",
+   "author": "pradyum1916",
+   "created_at": "2026-12-10T13:55:28+00:00",
+   "lang": "en",
+   "brands": [
+    "codex",
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "bug",
+   "summary": "Codex rewrote working code to match outdated AGENTS.md and broke tests",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131027110684672502",
+   "url": "https://x.com/realhyhor/status/2131027110684672502",
+   "author": "realhyhor",
+   "created_at": "2026-12-10T14:03:50+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Uses Cursor, Claude Code, and Codex for different coding jobs.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131028302387466495",
+   "url": "https://x.com/keiba_assistant/status/2131028302387466495",
+   "author": "keiba_assistant",
+   "created_at": "2026-12-10T14:08:34+00:00",
+   "lang": "ja",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "both",
+   "sentiment": "neutral",
+   "topic": "other",
+   "summary": "Describes IDE and Agent Window workflows for GrokBuild (Cursor).",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131028328165544199",
+   "url": "https://x.com/Dawid_AI_/status/2131028328165544199",
+   "author": "dawid_ai_",
+   "created_at": "2026-12-10T14:08:40+00:00",
+   "lang": "en",
+   "brands": [
+    "codex",
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Uses Codex for tight specs and automations, Claude for fuzzy problems",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131029921170395450",
+   "url": "https://x.com/IstiaqueRasha/status/2131029921170395450",
+   "author": "istiaquerasha",
+   "created_at": "2026-12-10T14:15:00+00:00",
+   "lang": "en",
+   "brands": [
+    "codex",
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "comparison",
+   "summary": "Claims another tool beats Codex and Claude Code on cost and speed",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131031298261045551",
+   "url": "https://x.com/oxodesign/status/2131031298261045551",
+   "author": "oxodesign",
+   "created_at": "2026-12-10T14:20:28+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Codes with Claude Code and reviews with Codex.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131034852803887157",
+   "url": "https://x.com/claudegptai/status/2131034852803887157",
+   "author": "claudegptai",
+   "created_at": "2026-12-10T14:34:36+00:00",
+   "lang": "en",
+   "brands": [
+    "codex",
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "other",
+   "summary": "Review Claude or Codex diffs for duplication, not just whether they work",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131041317731860487",
+   "url": "https://x.com/zhangwei379009/status/2131041317731860487",
+   "author": "zhangwei379009",
+   "created_at": "2026-12-10T15:00:17+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "negative",
+   "topic": "bug",
+   "summary": "Claude Code can ignore shared AGENTS.md and split rules on switch.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131043644010623363",
+   "url": "https://x.com/louisbuildsUK/status/2131043644010623363",
+   "author": "louisbuildsuk",
+   "created_at": "2026-12-10T15:09:32+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "other",
+   "summary": "Celebrates progress after properly using Claude Code.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131047276575429017",
+   "url": "https://x.com/multiveme/status/2131047276575429017",
+   "author": "multiveme",
+   "created_at": "2026-12-10T15:23:58+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Shared Codex and ChatGPT threads confuse permissions and break sessions",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131048455304802315",
+   "url": "https://x.com/Rel1vs337/status/2131048455304802315",
+   "author": "rel1vs337",
+   "created_at": "2026-12-10T15:28:39+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "news",
+   "summary": "Highlights Claude Code lead's talk on multi-agent systems.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131059704268837118",
+   "url": "https://x.com/adrknapp/status/2131059704268837118",
+   "author": "adrknapp",
+   "created_at": "2026-12-10T16:13:21+00:00",
+   "lang": "pt",
+   "brands": [
+    "claude_code",
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Codex fits directed tasks; Claude Code better when scope is broader.",
+   "samples": [
+    "brand",
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131065397575307643",
+   "url": "https://x.com/kiranrathore123/status/2131065397575307643",
+   "author": "kiranrathore123",
+   "created_at": "2026-12-10T16:35:58+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "news",
+   "summary": "Shares Claude Code creator video with valuable free techniques.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131065477610824014",
+   "url": "https://x.com/EricChez/status/2131065477610824014",
+   "author": "ericchez",
+   "created_at": "2026-12-10T16:36:17+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "both",
+   "sentiment": "neutral",
+   "topic": "rebrand",
+   "summary": "Notes that Cursor is now called Grok Build and was untested.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131066866126692687",
+   "url": "https://x.com/worksofwyzewyte/status/2131066866126692687",
+   "author": "worksofwyzewyte",
+   "created_at": "2026-12-10T16:41:48+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "other",
+   "summary": "Reminds someone OpenAI's coding agent is Codex, not ChatGPT",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131087932182372805",
+   "url": "https://x.com/fuzz_loop/status/2131087932182372805",
+   "author": "fuzz_loop",
+   "created_at": "2026-12-10T18:05:31+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "other",
+   "summary": "Narrowing allowed defects made the Codex PR reviewer faster and fairer",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131096424305897540",
+   "url": "https://x.com/michael_kove/status/2131096424305897540",
+   "author": "michael_kove",
+   "created_at": "2026-12-10T18:39:16+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Uses Cursor IDE and finds Claude Code CLI better.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131096921838366951",
+   "url": "https://x.com/eryvanxbz/status/2131096921838366951",
+   "author": "eryvanxbz",
+   "created_at": "2026-12-10T18:41:14+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Says terminal coding agents and Cursor both have bad interfaces.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131103212258435469",
+   "url": "https://x.com/oluwatomisint6/status/2131103212258435469",
+   "author": "oluwatomisint6",
+   "created_at": "2026-12-10T19:06:14+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "question",
+   "summary": "Asks how to use Claude Code for free.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131108642862854295",
+   "url": "https://x.com/lydiahallie/status/2131108642862854295",
+   "author": "lydiahallie",
+   "created_at": "2026-12-10T19:27:49+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Explains how Claude Duet differs from Claude Code Projects.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131108955418169717",
+   "url": "https://x.com/realDavidKrug/status/2131108955418169717",
+   "author": "realdavidkrug",
+   "created_at": "2026-12-10T19:29:03+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "both",
+   "sentiment": "positive",
+   "topic": "praise",
+   "summary": "Best coding work done in Cursor, now prefers Grok Build with Bot.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131114412325142610",
+   "url": "https://x.com/RuntimeSignal/status/2131114412325142610",
+   "author": "runtimesignal",
+   "created_at": "2026-12-10T19:50:44+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "both",
+   "sentiment": "positive",
+   "topic": "rebrand",
+   "summary": "Cursor becoming Grok Build can resume Claude Code or Codex sessions.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131116652901318803",
+   "url": "https://x.com/HuseyinTheBrain/status/2131116652901318803",
+   "author": "huseyinthebrain",
+   "created_at": "2026-12-10T19:59:38+00:00",
+   "lang": "en",
+   "brands": [
+    "gemini_cli"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "praise",
+   "summary": "Praises Gemini update and recommends free Gemini CLI in projects.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131116743489990742",
+   "url": "https://x.com/Miyumi1210/status/2131116743489990742",
+   "author": "miyumi1210",
+   "created_at": "2026-12-10T20:00:00+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "question",
+   "summary": "Asks which tool shortens refactors after trying several agents.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131122214971883811",
+   "url": "https://x.com/danikkk_wqs/status/2131122214971883811",
+   "author": "danikkk_wqs",
+   "created_at": "2026-12-10T20:21:45+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Compares automation levels featuring Claude Code, Codex and Cursor.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131129072453329265",
+   "url": "https://x.com/JesseStojan/status/2131129072453329265",
+   "author": "jessestojan",
+   "created_at": "2026-12-10T20:48:59+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build"
+   ],
+   "name_used": "both",
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Says Cursor and Grok Bot suck, prefers Grok Build CLI.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131136316498985173",
+   "url": "https://x.com/sheemamoto/status/2131136316498985173",
+   "author": "sheemamoto",
+   "created_at": "2026-12-10T21:17:47+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "praise",
+   "summary": "Lists free repos turning Claude Code into agent teams.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131147913401102358",
+   "url": "https://x.com/Codezero_io/status/2131147913401102358",
+   "author": "codezero_io",
+   "created_at": "2026-12-10T22:03:52+00:00",
+   "lang": "en",
+   "brands": [
+    "gemini_cli"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "news",
+   "summary": "Reports critical Gemini CLI CVE letting issue text trigger runner commands.",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131155866233839819",
+   "url": "https://x.com/andrewmcodes/status/2131155866233839819",
+   "author": "andrewmcodes",
+   "created_at": "2026-12-10T22:35:28+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "news",
+   "summary": "Codex CLI cloud exec can stream JSON and fix failed CI",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131157918460645687",
+   "url": "https://x.com/eliogereige/status/2131157918460645687",
+   "author": "eliogereige",
+   "created_at": "2026-12-10T22:43:37+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "claude_code"
+   ],
+   "name_used": "cursor",
+   "sentiment": "negative",
+   "topic": "rebrand",
+   "summary": "Switched to Claude Code and dislikes Cursor's rebrand.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131163825177231529",
+   "url": "https://x.com/WavWalker1010/status/2131163825177231529",
+   "author": "wavwalker1010",
+   "created_at": "2026-12-10T23:07:05+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code",
+    "codex",
+    "grok_build"
+   ],
+   "name_used": "cursor",
+   "sentiment": "positive",
+   "topic": "comparison",
+   "summary": "Ranks CLI agents Claude Code above Cursor above Codex.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131175384678895654",
+   "url": "https://x.com/MateoVanhorn/status/2131175384678895654",
+   "author": "mateovanhorn",
+   "created_at": "2026-12-10T23:53:01+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "other",
+   "summary": "Local Qwen4 driving Codex CLI fixed a sandboxed bug four times",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131176806543950004",
+   "url": "https://x.com/notstenio/status/2131176806543950004",
+   "author": "notstenio",
+   "created_at": "2026-12-10T23:58:40+00:00",
+   "lang": "en",
+   "brands": [
+    "gemini_cli"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Complains email was suspended despite never using Gemini CLI.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131176890987876740",
+   "url": "https://x.com/komejiokomeiidx/status/2131176890987876740",
+   "author": "komejiokomeiidx",
+   "created_at": "2026-12-10T23:59:00+00:00",
+   "lang": "ja",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "comparison",
+   "summary": "Compares Codex worker models on speed, auditing, and cost",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131176912508666269",
+   "url": "https://x.com/print_D_jp/status/2131176912508666269",
+   "author": "print_d_jp",
+   "created_at": "2026-12-10T23:59:05+00:00",
+   "lang": "ja",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "praise",
+   "summary": "Explains Codex reads the repo, edits code, and runs tests",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131176960412061731",
+   "url": "https://x.com/eddiboi/status/2131176960412061731",
+   "author": "eddiboi",
+   "created_at": "2026-12-10T23:59:17+00:00",
+   "lang": "zh",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "other",
+   "summary": "Suggests a scheduled task so Codex can handle the reset",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131176968670294406",
+   "url": "https://x.com/otlg30/status/2131176968670294406",
+   "author": "otlg30",
+   "created_at": "2026-12-10T23:59:19+00:00",
+   "lang": "en",
+   "brands": [
+    "codex"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "feature_request",
+   "summary": "Wants recents to include remote Codex chats while in ChatGPT mode",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131176977369583807",
+   "url": "https://x.com/rickmanelius/status/2131176977369583807",
+   "author": "rickmanelius",
+   "created_at": "2026-12-10T23:59:21+00:00",
+   "lang": "en",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "negative",
+   "topic": "complaint",
+   "summary": "Deleted Claude Code and urges people to use open weights.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131176989042287055",
+   "url": "https://x.com/CrazySoYo/status/2131176989042287055",
+   "author": "crazysoyo",
+   "created_at": "2026-12-10T23:59:24+00:00",
+   "lang": "zh",
+   "brands": [
+    "grok_build",
+    "claude_code"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "pricing",
+   "summary": "Compares Cursor API pricing with Claude Code subscription rates.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131176997279895718",
+   "url": "https://x.com/mackchie/status/2131176997279895718",
+   "author": "mackchie",
+   "created_at": "2026-12-10T23:59:26+00:00",
+   "lang": "ja",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "positive",
+   "topic": "praise",
+   "summary": "Praises Claude Code after porting another retro game.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131177034441535956",
+   "url": "https://x.com/0xmoalo/status/2131177034441535956",
+   "author": "0xmoalo",
+   "created_at": "2026-12-10T23:59:35+00:00",
+   "lang": "en",
+   "brands": [
+    "grok_build",
+    "codex"
+   ],
+   "name_used": "cursor",
+   "sentiment": "neutral",
+   "topic": "other",
+   "summary": "Lists Cursor Ultra, Codex, and Antigravity as tools in use",
+   "samples": [
+    "brand"
+   ],
+   "cited": true
+  },
+  {
+   "id": "2131177092415177007",
+   "url": "https://x.com/tcimage3d/status/2131177092415177007",
+   "author": "tcimage3d",
+   "created_at": "2026-12-10T23:59:48+00:00",
+   "lang": "zh",
+   "brands": [
+    "claude_code"
+   ],
+   "name_used": null,
+   "sentiment": "neutral",
+   "topic": "news",
+   "summary": "Notes Unreal Engine 5.9 can auto-connect MCP to Claude Code.",
+   "samples": [
+    "category"
+   ],
+   "cited": true
+  }
+ ]
+}
